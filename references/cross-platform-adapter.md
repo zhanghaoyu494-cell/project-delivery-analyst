@@ -27,7 +27,7 @@ Use this prompt in other AI platforms:
 先读取 SKILL.md，再读取 references/cross-platform-adapter.md。
 根据你当前平台的规则系统，把这个 skill 转换成可长期生效的项目规则。
 如果当前平台不支持持久安装，请告诉我限制，并给出本会话可用的加载方式。
-安装或适配后，所有项目需求、PRD、二次开发、功能修复、逻辑修复、接口落地指导、AI 约束规则和上线前纠偏任务，都必须按这个 skill 的流程执行。
+安装或适配后，在复杂项目交付、跨层设计、受控开发修复、任务追溯和上线纠偏场景中按这个 skill 选择最小充分流程；不要让它接管普通代码解释、简单文档润色或明确且局部的低风险修改。
 ```
 
 ## 4. Platform Mapping
@@ -37,7 +37,7 @@ Use this prompt in other AI platforms:
 Use native skill format:
 
 ```text
-~/.codex/skills/project-delivery-analyst/
+~/.agents/skills/project-delivery-analyst/
   SKILL.md
   agents/openai.yaml
   references/
@@ -121,9 +121,9 @@ After adapting to another platform, ask the AI to answer:
 1. 当前平台是否支持持久规则；
 2. 你把 SKILL.md 映射到了哪里；
 3. 你把 references/ 映射到了哪里；
-4. 开发/修复任务是否会强制输出门禁表、链路契约清单、影响文件清单；
+4. 开发/修复任务是否会区分 routine change 和 guarded change，并只在高风险、歧义或扩范围时阻断编辑；
 5. 缺第三方资料、缺日志、缺数据库结构时是否会停止并询问我。
 ```
 
-If it cannot answer these points clearly, treat the adaptation as `仍未闭环`.
+If it cannot answer these points clearly, use closure state `未验证` for the adaptation.
 

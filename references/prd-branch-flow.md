@@ -1,99 +1,60 @@
 # PRD Branch Flow
 
-Use this reference for 0-1 new projects and secondary-development PRD confirmation.
+Use this reference for 0-1 and secondary-development product planning.
 
-## 1. Shared Question Rule
+## 1. Shared Rules
 
-- Ask one key question at a time.
-- Explain briefly why the question matters.
-- After the user answers, summarize the answer before asking the next question.
-- Do not produce formal documents until the user confirms the requirement summary.
-- Mark missing or inferred items as `仍未闭环`; do not invent facts.
+- Ask only questions whose answers materially affect scope, behavior, risk, or acceptance.
+- Ask one key question per turn when requirements are genuinely unclear; batch obvious confirmations when that reduces unnecessary turns.
+- Summarize confirmed requirements before creating the first formal PRD baseline.
+- Record missing human decisions as closure state `待确认`; label unsupported reasoning as evidence `推断`.
+- Do not invent competitors, project facts, metrics, APIs, schemas, or implementation constraints.
 
-## 2. 0-1 New Project Flow
+## 2. 0-1 Project
 
-Use when the product starts from an idea or no reusable project exists.
+Establish, in order:
 
-```text
-循环追问
--> 确认项目方向
--> 确认项目解决的问题
--> 拆分用户角色
--> 从不同角色角度分析服务内容
--> 找竞品
--> 分析竞品模块、功能、端、技术栈
--> 分析并确认项目的模块、功能、端、技术栈、框架、目录
--> 设计前端页面布局说明书
--> 人工审核调整
--> 生成前后端闭环说明书
--> 生成接口功能实现过程指导文档
--> 人工核查
--> 根据反馈同步更新相关文档
--> 定稿
--> 批量生成接口文档、数据库设计文档、需求分析文档、技术评审文档
--> 根据探讨内容和已有框架生成最终 PRD
-```
+1. Problem and target users.
+2. Roles and user journeys.
+3. MVP and explicit exclusions.
+4. Acceptance outcomes and important exception cases.
+5. Non-functional or regulatory constraints supported by business need.
+6. Existing constraints and optional reference products.
 
-Minimum question order:
-
-1. 做哪方面的项目？
-2. 项目要解决什么问题？
-3. 分为哪些角色？
-4. 不同角色分别需要什么服务？
-5. 是否有参考竞品？
-6. 准备用什么端、技术栈、语言、框架？
-
-Technical exploration must cover:
-
-- How many ends are needed.
-- Modules in each end.
-- Features and interfaces in each module.
-- Performance optimization direction.
-- Technology stack, language, framework, framework directory.
-- Code style, code layers, and coding rules.
-
-## 3. Secondary Development PRD Flow
-
-Use when there is an existing project, README, framework, codebase, or partial implementation.
-
-Do not force a project portrait at the start. First ask whether the user understands the project and ask them to describe:
-
-- 项目是做什么的
-- 业务流程是什么
-- 做了哪些端
-- 分了哪些模块
-- 已经有哪些功能接口
-- 代码风格和规范大概是什么
-- 当前负责哪个端、角色、模块或任务
-- 准备怎么开发
-
-Assess the answer:
-
-- If the user understands the project, proceed to requirement splitting and solution design.
-- If the user does not understand the business, flow, ends, modules, interfaces, code style, framework, or directories, run the read-only project portrait in [project-understanding.md](project-understanding.md).
-
-Then continue:
+Then use this flow:
 
 ```text
-竞品调研
--> 单问题循环追问
--> 拆分需求
--> 判断项目中可复用内容
--> 输出前端页面布局说明书
--> 人工核实调整
--> 输出前后端闭环说明书
--> 输出接口功能实现过程指导文档
--> 人工核查
--> 定稿
--> 生成接口文档、数据库设计文档、需求分析文档、技术评审文档、PRD
+需求摘要确认
+-> PRD v0.1 基线
+-> 页面与交互设计
+-> 前后端闭环与接口边界
+-> 技术方案与数据库设计
+-> 将设计反馈同步回 PRD
+-> 评审与定稿
 ```
 
-Requirement splitting must answer:
+Do not require technology choices during product discovery unless the user has constraints or requests technical planning.
 
-- Which end is involved.
-- Which role is involved.
-- Which module is involved.
-- Which features or interfaces are required.
-- Which existing components, APIs, tables, services, or utilities can be reused.
-- Which differences exist between the new requirement and the existing project.
+## 3. Secondary Development
 
+Use repository evidence instead of interrogating the user about facts that can be inspected safely. Ask the user about business intent, desired differences, exclusions, and acceptance criteria that code cannot establish.
+
+Inspect only the relevant existing project areas to determine:
+
+- Affected end, role, module, feature, and interface.
+- Existing components, APIs, tables, services, and utilities that can be reused.
+- Current behavior and the requested difference.
+- Existing conventions and constraints that affect the design.
+
+Then use this flow:
+
+```text
+目标差异确认
+-> 现状证据与复用点
+-> PRD/变更需求基线
+-> 必要的页面、闭环、接口、技术或数据库设计
+-> 同步变更影响
+-> 评审与定稿
+```
+
+Do not force competitor research or a full project portrait when it does not help the requested change.

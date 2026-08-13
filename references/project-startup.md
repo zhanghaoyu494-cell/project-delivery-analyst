@@ -1,94 +1,112 @@
-# Project Startup And Flow Gates
+# Project Startup And Risk Gates
 
-Use this reference when starting a project, classifying a task, generating project AI constraints, or deciding whether the task should use light, medium, or strong flow.
+Use this reference to select the smallest safe workflow.
 
-## 1. Startup Classification
+## 1. Classification
 
-Before producing artifacts or touching code, classify the task:
+Classify only the dimensions that affect execution:
 
 | Dimension | Values |
 | --- | --- |
-| Project type | 0-1 new project, secondary-development project, document-only task, feature fix, logic fix |
-| User intent | Discussion, document generation, read-only analysis, development, repair, compliance review |
-| Risk level | Low, medium, high, extreme |
-| Required gate | Light, medium, strong |
+| Work type | Discussion/document, read-only analysis, routine change, guarded change |
+| Project context | New project, existing project, document-only, diagnosis/fix |
+| Risk | Low, medium, high, critical |
 
-If classification is unclear, ask one question and wait.
+Do not ask the user to classify the task when the request and repository evidence already make it clear.
 
-## 2. Flow Weight Rules
+## 2. Flow Rules
 
-Light flow:
+### Light
 
-- Use for pure discussion, PRD drafting, document generation, diagrams, database design, technical review, and compliance-only requests.
-- Output a concise scope reminder.
-- Do not scan project code unless the user asks.
-- Mark unknowns as `待确认` or `仍未闭环`.
+- Use for discussion and requested artifacts.
+- Do not scan code unless project evidence is required.
+- Put missing human decisions under closure state `待确认`.
 
-Medium flow:
+### Read-Only
 
-- Use for README reading, existing-project understanding, architecture analysis, codebase portrait, reusable-resource analysis, and secondary-development planning.
-- State the read scope before scanning.
-- Read only the agreed scope.
-- Do not modify code.
-- Output evidence-labeled findings.
+- Use for existing-project understanding, architecture analysis, reusable-resource analysis, logs, and diagnosis without edits.
+- State the useful read scope before a broad scan.
+- Inspect only material files, starting with README, manifests, routes, schemas, configs, and representative implementation.
+- Do not modify files.
 
-Strong flow:
+### Routine Change
 
-- Use for development, feature fixes, logic fixes, high-risk modules, database changes, permissions, authentication, orders, payments, status flows, production incidents, and any code modification.
-- Output the fixed opening sentence if the project rules require it.
-- Output the execution gate table, chain contract, affected-file list, and task trace plan.
-- Wait for human confirmation before editing.
+Use when all are true:
 
-## 3. Gate Table Template
+- The user explicitly asked for the edit or fix.
+- The target behavior is concrete.
+- The change is local, reversible, and does not materially expand scope.
+- It does not touch a guarded domain or require an irreversible operation.
 
-Use this template for strong flow, and for medium flow when read scope must be controlled:
+State a concise target, affected area, and verification plan, then proceed. Do not ask for duplicate confirmation.
+
+### Guarded Change
+
+Use when any are true:
+
+- Authentication, authorization, payments, money, orders, sensitive status flows, secrets, privacy, or security controls are involved.
+- A destructive data operation, schema migration, production incident, irreversible action, or external side effect is involved.
+- Requirements conflict, business behavior is materially ambiguous, or scope must expand.
+- Required third-party contracts, migration rules, production configuration, or human-only decisions are missing.
+- The user explicitly asks for a plan or review before editing.
+
+Perform safe diagnosis first when useful. Before editing, present the gate and request only the decision that is actually needed.
+
+## 3. Guarded Change Gate
 
 ```markdown
-【执行门禁表】
-当前批次：
-允许修改范围：
-禁止修改范围：
-本轮核心验收标准：
-发现非本批次问题处理规则：仅登记留存，不插入当前批次修复
+【受控变更门禁】
+当前目标：
+允许范围：
+禁止范围：
+核心验收标准：
+计划影响文件：
+迁移/回滚/外部影响：
+需要用户决定：
+非本批次问题：仅登记，不插入当前批次
 ```
 
-For read-only medium flow, replace "允许修改范围" with "允许读取范围" and explicitly state "禁止修改任何文件".
+For read-only analysis, replace modification scope with read scope and state that no files will be modified.
 
-## 4. Strong Flow Chain Contract
+## 4. Applicable Chain Contract
 
-Before code changes, output every applicable item. If an item is not involved, say `不涉及`.
+Include only applicable items for the feature:
 
-- 前端触发入口/页面按钮
-- 前端封装 API 请求方法
-- 后端网关/接口路由地址
-- 请求入参 DTO 完整结构
-- 响应出参 DTO 完整结构
-- 后端对应业务服务方法
-- 涉及数据库表、新增/修改字段
-- 全流程订单/包裹/业务状态流转规则
-- 事务、分布式锁、幂等防重设计点位
-- 本次改动全部受影响文件清单
+- Frontend entry and action.
+- Frontend API method.
+- Backend route and authorization.
+- Request and response contract.
+- Business service and state transition.
+- Database, migration, transaction, idempotency, or concurrency impact.
+- Third-party API and failure handling.
+- Affected-file list and verification path.
 
-## 5. Evidence Labels
+## 5. Evidence And Closure
 
-Every conclusion must carry one of these labels:
+Keep two dimensions separate in material findings, plans, and acceptance records.
 
-- `文档已确认`: requirements, rules, interfaces, or workflows come from documents or user confirmation.
-- `代码已存在`: evidence comes from real code, routes, DTOs, database schemas, or config.
-- `已测试通过`: evidence comes from executed commands, interface responses, build results, or reproducible tests.
-- `仍未闭环`: information is missing, configuration is absent, reproduction failed, testing was not run, or a statement is only an inference.
+Evidence source:
 
-## 6. Mandatory Stop Conditions
+- `用户已确认`: supplied or explicitly confirmed by the user.
+- `文档证据`: found in requirements, README, work orders, API docs, or project documentation.
+- `代码证据`: found in code, routes, DTOs, schemas, migrations, or configuration.
+- `运行证据`: established through builds, tests, commands, logs, reproduction, or interface responses.
+- `推断`: reasoned but not directly established.
 
-Stop and ask the user when:
+Closure state:
 
-- The project purpose or business process is unknown.
-- Third-party API documentation, keys, callback rules, signing rules, SDK usage, or production configuration is missing.
-- Database schema or migration rules are missing.
-- The error cannot be reproduced.
-- Required scope exceeds the current batch.
-- The task would modify already verified core logic.
-- The user's requested task conflicts with scanned issues.
-- Local execution works but release conditions are not met.
-- Required information can only be provided by a human.
+- `已闭环`: the required decision, implementation, and proportionate verification are complete.
+- `待确认`: a human decision or external fact is still required.
+- `未验证`: a claim, implementation, or environment has not been verified.
+- `阻塞`: progress cannot continue safely because required access, material, or authority is unavailable.
 
+## 6. Stop Conditions
+
+Pause before the risky action—not before safe inspection—when:
+
+- A human business decision materially changes behavior.
+- Third-party contracts, signing rules, credentials, or production configuration are required and unavailable.
+- A destructive data or schema operation lacks an approved migration, backup, or rollback path.
+- The requested edit would alter verified high-risk logic outside the stated target.
+- Scope expansion is necessary to complete the task.
+- The next action is irreversible or creates an external side effect not already authorized.

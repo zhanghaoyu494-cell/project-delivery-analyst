@@ -99,13 +99,23 @@ When human review feedback or code changes affect existing artifacts, update all
 - Database impact: update database design.
 - Technical implementation impact: update technical review.
 - Requirement impact: update PRD or requirement analysis.
-- Every development/fix task: update `docs/task-trace/YYYY-MM-DD/task-name.md`.
+- Guarded, cross-layer, multi-file, release-sensitive, or explicitly traceable development/fix tasks: update `docs/task-trace/YYYY-MM-DD/task-name.md`.
 
-## Status Labels
+## Evidence And Closure Labels
 
-Use these labels in findings, plans, and acceptance notes:
+Use labels for material findings, plans, decisions, and acceptance notes rather than every sentence.
 
-- `文档已确认`: source is a document or user confirmation.
-- `代码已存在`: source is actual code, route, DTO, schema, or config.
-- `已测试通过`: source is an executed command, response, build, or test.
-- `仍未闭环`: source is missing, untested, unreproduced, not configured, or inferred.
+Evidence source:
+
+- `用户已确认`
+- `文档证据`
+- `代码证据`
+- `运行证据`
+- `推断`
+
+Closure state:
+
+- `已闭环`
+- `待确认`
+- `未验证`
+- `阻塞`

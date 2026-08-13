@@ -73,5 +73,5 @@ For production-oriented implementation guidance, include:
 - Large integer ID handling across frontend/backend boundaries.
 - Encoding checks for Chinese text.
 
-Mark unsupported performance assumptions as `仍未闭环` instead of inventing QPS or capacity numbers.
+Mark unsupported performance assumptions with evidence `推断` and closure `未验证` instead of inventing QPS or capacity numbers.
 

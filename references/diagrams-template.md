@@ -1,6 +1,6 @@
 # Diagrams Template
 
-All diagrams must be Mermaid code blocks.
+Use Mermaid for process, sequence, state, ER, and architecture diagrams. Use structured Markdown or a wireframe when the requested UI layout cannot be represented clearly in Mermaid.
 
 ## Required Diagrams
 

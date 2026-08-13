@@ -1,55 +1,41 @@
 # Secondary-Development Project Understanding
 
-Use this reference when the user may not understand an inherited project, or when a secondary-development task requires read-only analysis before planning.
+Use this reference when an existing project must be understood before planning or editing.
 
 ## 1. Entry Rule
 
-Do not start with a full project scan by default. First ask the user to explain the project. If their explanation is incomplete, ask whether to perform a read-only project portrait.
+Do not scan the entire repository by default. State the analysis target and start with the smallest useful evidence set. Safe read-only inspection does not require an extra user confirmation when it is necessary to answer the request.
 
-Before scanning, state:
+Ask the user only for business intent, external constraints, or ownership facts that the repository cannot establish.
 
-- Allowed read scope.
-- Forbidden modification scope.
-- Core analysis target.
-- Rule for unrelated findings: register only, do not repair.
+## 2. Read Scope
 
-## 2. Read-Only Analysis Scope
+Prefer, in order:
 
-Analyze only the agreed project files. Prefer README, docs, package/module manifests, router files, API definitions, DTO/model files, database migrations, config examples, and representative service/controller files.
+- README and project documentation.
+- Package/module manifests and configuration examples.
+- Router, API definition, DTO/model, and migration/schema files.
+- Representative controller/service/repository and frontend entry files.
+- Tests and task-specific logs.
 
-Do not modify files during project understanding.
+Expand the read scope only when evidence from the first pass requires it. Do not modify files during project understanding.
 
-## 3. Project Portrait Output
+## 3. Project Portrait
 
-Produce a human-readable report with evidence labels:
+Include only sections relevant to the user's goal:
 
-- Project business description.
-- README or project documentation summary.
-- Main business workflow.
-- Technology stack, framework, language, and runtime.
-- Directory structure.
-- Code layering.
-- Code flow from entry to persistence.
-- Code style and conventions.
-- Existing ends, such as admin, user, driver, merchant, gateway, service, app, or mini program.
-- Modules in each end.
-- Existing feature interfaces in each module.
-- Frontend page/button/API method to backend route mapping.
-- Database tables, key fields, and state flows.
-- Existing exception-handling style.
-- Reusable components, interfaces, utilities, services, and tables.
-- Differences between the current requirement and existing implementation.
-- Unknown or missing materials that require user input.
+- Business purpose and main workflow.
+- Technology stack, runtime, framework, and directory structure.
+- Code layering and conventions.
+- Existing ends, roles, modules, pages, routes, interfaces, tables, and state flows.
+- Entry-to-persistence path for the target feature.
+- Existing exception-handling and test style.
+- Reusable components, interfaces, utilities, services, and data structures.
+- Difference between current behavior and the requested outcome.
+- Missing external facts or human decisions.
 
-## 4. Understanding Check
+Attach evidence source and closure state to material findings.
 
-After the portrait, summarize:
+## 4. Handoff
 
-- What the project does.
-- What the user is probably responsible for.
-- Which modules and files are likely relevant.
-- What can be reused.
-- What is still not closed.
-
-Ask the user to confirm before moving to PRD, implementation design, or code changes.
-
+Summarize what is established, what is reusable, which modules/files are likely affected, and what remains uncertain. Continue into planning or implementation when the user's original request already authorizes it and no guarded decision remains; otherwise ask only for the blocking decision.

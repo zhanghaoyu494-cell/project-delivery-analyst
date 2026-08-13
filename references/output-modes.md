@@ -87,7 +87,7 @@ Use when the user asks how to implement a feature or interface. Read [interface-
 
 ## Task Trace
 
-Use for every development or fix task. Read [task-trace-template.md](task-trace-template.md). The primary directory is `docs/task-trace/` so both the user and AI can inspect it.
+Use for guarded, cross-layer, multi-file, release-sensitive, or explicitly traceable development and fix tasks. Read [task-trace-template.md](task-trace-template.md). The primary directory is `docs/task-trace/` so both the user and AI can inspect it.
 
 ## Compliance-Only
 

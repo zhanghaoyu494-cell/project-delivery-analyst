@@ -13,7 +13,7 @@ Check whether any local-only items remain:
 - Relaxed validation.
 - Hard-coded URLs, tokens, roles, status values, or config.
 
-If any remain, mark the task as `仍未闭环` for release readiness and tell the user what must be corrected.
+If any remain, use closure state `待确认` or `未验证` for release readiness and tell the user what must be corrected.
 
 ## 2. Production Readiness
 
@@ -39,7 +39,7 @@ Use this format:
 ```markdown
 【上线前纠偏清单】
 - 已满足：
-- 仍未闭环：
+- 待确认或未验证：
 - 需要人工提供：
 - 建议上线前阻断项：
 ```

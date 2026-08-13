@@ -63,6 +63,6 @@ Do not use hidden directories for the primary trace record unless the user reque
 
 - Create or update a trace file before implementation planning becomes code modification.
 - Complete the test and risk sections after verification.
-- If no test was run, write `仍未闭环：未执行测试` instead of implying completion.
+- If no test was run, write `闭环状态：未验证；原因：未执行测试` instead of implying completion.
 - Keep one trace file per development or repair task.
 

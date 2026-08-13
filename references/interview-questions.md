@@ -8,7 +8,7 @@ Before detailed questions, classify the task:
 
 - Is this a 0-1 new project, secondary-development project, document task, feature fix, or logic fix?
 - Is the user asking for discussion, document generation, read-only analysis, development, repair, or compliance review?
-- Does the task require light, medium, or strong flow?
+- Does the task require light, read-only, routine-change, or guarded-change flow?
 
 If the user may be working on a secondary-development project, first ask whether they understand the project and ask them to describe it in their own words before scanning code.
 
@@ -100,4 +100,4 @@ Use this summary format before formal generation:
 【本次输出物】
 ```
 
-For development or fix tasks, do not proceed from this summary directly into code. Switch to strong flow and output the execution gate table, chain contract, affected-file list, and confirmation request.
+For development or fix tasks, select routine-change or guarded-change flow. Proceed directly with an authorized routine change; use the guarded-change gate only when risk or ambiguity requires a user decision.

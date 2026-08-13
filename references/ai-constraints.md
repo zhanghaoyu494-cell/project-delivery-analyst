@@ -1,87 +1,68 @@
 # AI Constraints And Development Guardrails
 
-Use this reference to generate project-specific AI constraints and to control development/fix tasks.
+Use this reference to generate project-specific rules and control code changes.
 
-## 1. Goal
+## 1. Core Guardrails
 
-Prevent these failure modes:
+- Solve the current target; do not repair unrelated findings.
+- Diagnose with real project evidence and label unsupported reasoning as `推断`.
+- Respect explicit allowed and forbidden scope.
+- Do not fabricate third-party fields, SDK behavior, callbacks, signatures, schemas, configuration, or performance numbers.
+- Do not present mocks, sample code, temporary configuration, or frontend-only behavior as production-ready.
+- Do not hard-code URLs, tokens, credentials, roles, status values, or environment configuration unless an established project rule requires it.
+- Verify the real frontend/backend/data closed loop when the change crosses those layers.
+- Protect large integer IDs from JavaScript precision loss and preserve text encoding.
+- Do not claim completion when required checks were not run; use closure state `未验证`.
 
-- Unbounded scanning and unrelated repairs.
-- Speculative root-cause guesses.
-- Fixing whatever the scan finds instead of the assigned task.
-- New errors caused by modifying already working logic.
-- Fake fixes that only change appearance or mock data.
-- Hard-coded URL, token, role, status, config, or third-party fields.
-- Production-unready code that ignores permissions, validation, transactions, idempotency, concurrency, logs, errors, and performance.
-- Invented third-party APIs, config, SDK usage, callbacks, or signatures.
-- Frontend/backend mismatch, Chinese encoding pollution, large integer ID precision loss, and fake frontend implementation.
+## 2. Risk-Driven Confirmation
 
-## 2. Core Hard Rules
+An explicit request to implement or fix authorizes a concrete, reversible, low-risk change. Do not add a duplicate approval step.
 
-- Focus on the current task only.
-- Each batch solves one clear goal.
-- Respect finalized documents. During development, follow finalized documents strictly. During repair, compare the new user requirement with finalized documents; if there is a difference, prioritize the new user requirement and apply the document synchronization rule.
-- Before development or repair, state what will be changed.
-- Explain why each location will be changed.
-- Explain what problem each modification solves.
-- Generate or update a solution document.
-- Do not modify code without an affected-file list.
-- Register out-of-scope issues only; do not repair them.
-- Ask the user when third-party API docs, config, secrets, callbacks, signing rules, or SDK usage are missing.
-- Do not fabricate third-party fields or configuration.
-- Do not present mock, sample, temporary, or local-only code as production-ready.
-- Do not hard-code URLs, tokens, roles, status values, or config unless the project has an explicit existing rule.
-- Consider permission, parameter validation, transactions, idempotency, concurrency, logs, exceptions, and performance.
-- For frontend/backend work, verify page entry, API method, backend route, DTOs, database handling, and status flow.
-- Protect large integer IDs from JavaScript precision loss; use strings when needed.
-- Avoid Chinese garbling or encoding pollution in code and documents.
-- Do not implement only frontend fake behavior; verify real interface closure.
-- If tests were not run, do not say "completed"; mark the status as `仍未闭环`.
+Require a decision before the risky action when the work involves:
 
-## 3. Required Rule Dimensions
+- Authentication, authorization, secrets, privacy, payments, money, orders, or sensitive status flows.
+- Destructive data operations, schema migrations, production incidents, irreversible changes, or external side effects.
+- Conflicting requirements, material ambiguity, or scope expansion.
+- Missing third-party contracts, production configuration, migration/rollback rules, or human-only facts.
 
-When generating project AI constraints, include only dimensions supported by project facts or user confirmation:
+Safe diagnosis and read-only inspection may continue before that decision.
 
-- Project type rules.
-- Batch isolation rules.
-- Readable scope rules.
-- Modifiable scope rules.
-- Forbidden scope.
-- Verified-logic protection rules.
-- Frontend/backend chain verification rules.
-- Database-change rules.
-- Status-flow rules.
-- Log-investigation rules.
-- Human confirmation before repair.
-- Self-test and acceptance rules.
-- Out-of-scope issue registration rules.
-- Local-development relaxation and release correction rules.
+## 3. Project-Specific Rule Dimensions
 
-## 4. Code Quality Requirements
+Include only dimensions supported by project facts or user confirmation:
 
-When implementation is allowed:
+- Batch and scope isolation.
+- Verified-logic protection.
+- Frontend/backend/data-chain verification.
+- Database and migration handling.
+- Permission, validation, transaction, idempotency, concurrency, and state-flow handling.
+- Logs and observability.
+- Testing and acceptance.
+- Local-development exceptions and release correction.
+- Out-of-scope issue registration.
 
-- Add logs to key business flows.
-- Add logs to exception branches.
-- Add necessary logs before and after third-party calls.
-- Record key state transitions.
-- Add concise comments for complex logic, idempotency, locks, transactions, money, permissions, or status decisions.
-- Comments must explain why the logic exists, not restate what the code does.
+## 4. Security And Logging
 
-## 5. Local Vs Release
+- Never log passwords, tokens, session identifiers, signing secrets, private keys, payment data, or full sensitive request/response bodies.
+- Minimize and mask personal or business-sensitive identifiers in logs.
+- Add logs only where they improve diagnosis, auditability, or state-transition visibility.
+- Keep log level and volume appropriate for production.
+- Do not expose secrets in examples, task traces, generated documents, test commands, or screenshots.
 
-Local development may temporarily use mocks, test config, switches, logs, or relaxed validation for testing convenience. These must be marked as local temporary items.
+## 5. Implementation Quality
 
-Before release, remind the user to correct or confirm:
+Consider only what the feature needs:
 
-- Mocks.
-- Hard-coded values.
-- Temporary config.
-- Third-party production config.
-- Permission and validation completeness.
-- Transaction, idempotency, and concurrency completeness.
-- Log appropriateness.
-- Production performance, pagination, indexes, cache, and capacity.
-- Chinese encoding.
-- Large integer ID transfer safety.
+- Permission and input validation.
+- Transaction boundaries and rollback.
+- Idempotency, duplicate submission, and concurrency control.
+- Error handling and observable failures.
+- Pagination, filters, sorting, indexes, cache, batching, rate limits, and capacity.
+- Third-party timeouts, retries, compensation, and degradation.
+- Tests for the changed behavior.
 
+Explain non-obvious safeguards and business decisions. Do not add boilerplate logs, comments, locks, caches, or abstractions without a concrete need.
+
+## 6. Local Vs Release
+
+Track temporary mocks, switches, relaxed validation, test configuration, extra logs, and hard-coded local values. Before declaring release readiness, either remove them or identify them with closure state `待确认` or `未验证` and an actionable correction.

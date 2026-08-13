@@ -27,7 +27,7 @@ erDiagram
 | id | bigint unsigned | PK | 是 | - | 主键 |
 | created_at | datetime | IDX | 是 | CURRENT_TIMESTAMP | 创建时间 |
 | updated_at | datetime | - | 是 | CURRENT_TIMESTAMP | 更新时间 |
-| deleted_at | datetime | IDX | 否 | NULL | 软删除时间 |
+| deleted_at | datetime | IDX | 否 | NULL | 软删除时间（仅在业务需要恢复或保留历史时） |
 
 索引设计：
 
@@ -49,7 +49,7 @@ erDiagram
 Checks:
 
 - Every core entity from PRD appears in the ER diagram or is explicitly excluded.
-- Each table has business purpose, primary key, timestamps, and index rationale.
+- Each table has a business purpose and an appropriate key strategy. Add timestamps, soft deletion, and audit fields only when the data lifecycle requires them.
 - Enum values are explained.
 - Large data tables include partitioning or a "暂不需要" rationale.
 
